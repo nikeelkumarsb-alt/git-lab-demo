@@ -1,0 +1,732 @@
+Git lab rerun in an isolated workspace using a local bare remote. Experiment 4 uses a local merge simulation. The repository's original GitHub PR is #1.
+
+git version 2.56.1
+user.name=Codex
+user.email=codex@openai.com
+user.name=nikeelkumarsb-alt
+user.email=233576920+nikeelkumarsb-alt@users.noreply.github.com
+Initialized empty Git repository in /workspace/scratch/f81e9b09e6d8/lab-origin.git/
+
+Experiment 1
+Initialized empty Git repository in /workspace/scratch/f81e9b09e6d8/lab-rerun/.git/
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+total 12
+drwxr-xr-x 3 agent agent 4096 Dec 12 03:30 .
+drwxr-xr-x 8 agent agent 4096 Dec 12 03:30 ..
+drwxr-xr-x 6 agent agent 4096 Dec 12 03:30 .git
+
+Experiment 2
+Hello, Git!
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	hello.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   hello.py
+
+[main (root-commit) d1b9e02] Add hello.py with initial greeting script
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.py
+d1b9e02 Add hello.py with initial greeting script
+origin	../lab-origin.git (fetch)
+origin	../lab-origin.git (push)
+To ../lab-origin.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+Experiment 3
+* main
+Switched to branch 'feature-branch'
+[feature-branch d88ecfa] Add add() function on feature-branch
+ 1 file changed, 1 insertion(+)
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Updating d1b9e02..d88ecfa
+Fast-forward
+ hello.py | 1 +
+ 1 file changed, 1 insertion(+)
+* d88ecfa Add add() function on feature-branch
+* d1b9e02 Add hello.py with initial greeting script
+Deleted branch feature-branch (was d88ecfa).
+
+Experiment 4 — local PR merge simulation
+Switched to a new branch 'feature-readme'
+[feature-readme 4c09d49] Add project README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+To ../lab-origin.git
+ * [new branch]      feature-readme -> feature-readme
+branch 'feature-readme' set up to track 'origin/feature-readme'.
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+Merge made by the 'ort' strategy.
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+To ../lab-origin.git
+   d1b9e02..223a760  main -> main
+From ../lab-origin
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+Experiment 5
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Saved working directory and index state On main: WIP: work in progress on hello.py
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+Switched to branch 'feature-readme'
+Your branch is up to date with 'origin/feature-readme'.
+stash@{0}: On main: WIP: work in progress on hello.py
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (950f7a232d03218f5b7f02f4ca71cff63a5b718e)
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+diff --git a/hello.py b/hello.py
+index f9cc961..8cda541 100644
+--- a/hello.py
++++ b/hello.py
+@@ -1,2 +1,3 @@
+ print('Hello, Git!')
+ def add(a, b): return a + b
++# work in progress
+
+Experiment 6
+Cloning into 'lab-rerun-clone'...
+done.
+origin	/workspace/scratch/f81e9b09e6d8/lab-origin.git (fetch)
+origin	/workspace/scratch/f81e9b09e6d8/lab-origin.git (push)
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/feature-readme
+  remotes/origin/main
+223a760 Merge feature-readme
+d88ecfa Add add() function on feature-branch
+4c09d49 Add project README
+d1b9e02 Add hello.py with initial greeting script
+
+Experiment 7
+[main 3468f2a] Update README with remote changes
+ 1 file changed, 1 insertion(+)
+To ../lab-origin.git
+   223a760..3468f2a  main -> main
+[main 79388c7] Local change before rebase
+ 1 file changed, 1 insertion(+)
+From /workspace/scratch/f81e9b09e6d8/lab-origin
+   223a760..3468f2a  main       -> origin/main
+79388c7 Local change before rebase
+223a760 Merge feature-readme
+d88ecfa Add add() function on feature-branch
+4c09d49 Add project README
+d1b9e02 Add hello.py with initial greeting script
+3468f2a Update README with remote changes
+223a760 Merge feature-readme
+d88ecfa Add add() function on feature-branch
+4c09d49 Add project README
+d1b9e02 Add hello.py with initial greeting script
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
+* 5a7b4b1 Local change before rebase
+* 3468f2a Update README with remote changes
+*   223a760 Merge feature-readme
+|\  
+| * 4c09d49 Add project README
+|/  
+* d88ecfa Add add() function on feature-branch
+* d1b9e02 Add hello.py with initial greeting script
+To /workspace/scratch/f81e9b09e6d8/lab-origin.git
+   3468f2a..5a7b4b1  main -> main
+
+Experiment 8
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+Switched to a new branch 'branch-a'
+[branch-a b7f11d4] Set version to A on branch-a
+ 1 file changed, 1 insertion(+)
+ create mode 100644 version.txt
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Switched to a new branch 'branch-b'
+[branch-b 6187f40] Set version to B on branch-b
+ 1 file changed, 1 insertion(+)
+ create mode 100644 version.txt
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Updating 5a7b4b1..b7f11d4
+Fast-forward
+ version.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 version.txt
+Auto-merging version.txt
+CONFLICT (add/add): Merge conflict in version.txt
+Automatic merge failed; fix conflicts and then commit the result.
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both added:      version.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+<<<<<<< HEAD
+Version: A
+=======
+Version: B
+>>>>>>> branch-b
+[main 1863f5f] Resolve merge conflict in version.txt
+*   1863f5f Resolve merge conflict in version.txt
+|\  
+| * 6187f40 Set version to B on branch-b
+* | b7f11d4 Set version to A on branch-a
+|/  
+* 5a7b4b1 Local change before rebase
+* 3468f2a Update README with remote changes
+*   223a760 Merge feature-readme
+|\  
+| * 4c09d49 Add project README
+|/  
+* d88ecfa Add add() function on feature-branch
+* d1b9e02 Add hello.py with initial greeting script
+
+Experiment 9
+1863f5f Resolve merge conflict in version.txt
+b7f11d4 Set version to A on branch-a
+6187f40 Set version to B on branch-b
+5a7b4b1 Local change before rebase
+3468f2a Update README with remote changes
+223a760 Merge feature-readme
+d88ecfa Add add() function on feature-branch
+4c09d49 Add project README
+d1b9e02 Add hello.py with initial greeting script
+v0.9
+v1.0
+commit 1863f5f8644c6985d5b4991e23ee87f200d60393
+Merge: b7f11d4 6187f40
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Resolve merge conflict in version.txt
+
+diff --cc version.txt
+index d594c7e,ed504ac..37b6d61
+--- a/version.txt
++++ b/version.txt
+@@@ -1,1 -1,1 +1,1 @@@
+- Version: A
+ -Version: B
+++Version: A+B merged
+To /workspace/scratch/f81e9b09e6d8/lab-origin.git
+ * [new tag]         v1.0 -> v1.0
+
+Experiment 10
+Switched to a new branch 'bugfix-branch'
+[bugfix-branch 98dafea] Add subtract() function
+ 1 file changed, 1 insertion(+)
+98dafea Add subtract() function
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+[main 98dafea] Add subtract() function
+ Date: Sat Dec 12 03:30:47 2026 +0000
+ 1 file changed, 1 insertion(+)
+98dafea Add subtract() function
+1863f5f Resolve merge conflict in version.txt
+b7f11d4 Set version to A on branch-a
+6187f40 Set version to B on branch-b
+5a7b4b1 Local change before rebase
+3468f2a Update README with remote changes
+223a760 Merge feature-readme
+d88ecfa Add add() function on feature-branch
+4c09d49 Add project README
+d1b9e02 Add hello.py with initial greeting script
+[main 38ed6c3] Temporary commit to demonstrate reset
+ 1 file changed, 1 insertion(+)
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.py
+
+Unstaged changes after reset:
+M	hello.py
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+HEAD is now at 98dafea Add subtract() function
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+[main dce80fb] Introduce a faulty change
+ 1 file changed, 1 insertion(+)
+dce80fb Introduce a faulty change
+[main 7b1cc52] Revert "Introduce a faulty change"
+ Date: Sat Dec 12 03:30:47 2026 +0000
+ 1 file changed, 1 deletion(-)
+* 7b1cc52 Revert "Introduce a faulty change"
+* dce80fb Introduce a faulty change
+* 98dafea Add subtract() function
+*   1863f5f Resolve merge conflict in version.txt
+|\  
+| * 6187f40 Set version to B on branch-b
+* | b7f11d4 Set version to A on branch-a
+|/  
+* 5a7b4b1 Local change before rebase
+* 3468f2a Update README with remote changes
+*   223a760 Merge feature-readme
+|\  
+| * 4c09d49 Add project README
+|/  
+* d88ecfa Add add() function on feature-branch
+* d1b9e02 Add hello.py with initial greeting script
+
+Experiment 12
+commit 7b1cc524ce7952afabc1ecaf899af932b4ce8be3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Revert "Introduce a faulty change"
+    
+    This reverts commit dce80fb5d2ede5ec1362f902f5826bab48047bd1.
+
+commit dce80fb5d2ede5ec1362f902f5826bab48047bd1
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Introduce a faulty change
+
+commit 98dafeaac10db0a7eca2fce8e37e05396716f3a3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add subtract() function
+
+commit 1863f5f8644c6985d5b4991e23ee87f200d60393
+Merge: b7f11d4 6187f40
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Resolve merge conflict in version.txt
+
+commit b7f11d4890cc8c66e5b567a90cf0d4b9699f5b62
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to A on branch-a
+
+commit 6187f402f3fce5453f554eeb5dd23a9d17f8ec13
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to B on branch-b
+
+commit 5a7b4b1e06fafc0f90c6f53c5a9a3df065e8252e
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Local change before rebase
+
+commit 3468f2adf7c51c5816cfb05fe2a5508b5cb0ca5a
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Update README with remote changes
+
+commit 223a7602138a879fbc6b5704a8c83ee6c2d2ac38
+Merge: d88ecfa 4c09d49
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Merge feature-readme
+
+commit d88ecfae1729f9b6735d72643f920828993ded98
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add add() function on feature-branch
+
+commit 4c09d497aae8cc588d9f170b05ab19423deaa1b8
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add project README
+
+commit d1b9e020a08b3ecb835edf2eb9b5043f2e00333b
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add hello.py with initial greeting script
+commit 7b1cc524ce7952afabc1ecaf899af932b4ce8be3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Revert "Introduce a faulty change"
+    
+    This reverts commit dce80fb5d2ede5ec1362f902f5826bab48047bd1.
+
+diff --git a/hello.py b/hello.py
+index 3f6d853..53aaca8 100644
+--- a/hello.py
++++ b/hello.py
+@@ -2,4 +2,3 @@ print('Hello, Git!')
+ def add(a, b): return a + b
+ # Local change
+ def subtract(a, b): return a - b
+-faulty change
+commit 7b1cc524ce7952afabc1ecaf899af932b4ce8be3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Revert "Introduce a faulty change"
+    
+    This reverts commit dce80fb5d2ede5ec1362f902f5826bab48047bd1.
+commit 7b1cc524ce7952afabc1ecaf899af932b4ce8be3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Revert "Introduce a faulty change"
+    
+    This reverts commit dce80fb5d2ede5ec1362f902f5826bab48047bd1.
+
+commit dce80fb5d2ede5ec1362f902f5826bab48047bd1
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Introduce a faulty change
+
+commit 98dafeaac10db0a7eca2fce8e37e05396716f3a3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add subtract() function
+
+commit 1863f5f8644c6985d5b4991e23ee87f200d60393
+Merge: b7f11d4 6187f40
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Resolve merge conflict in version.txt
+
+commit b7f11d4890cc8c66e5b567a90cf0d4b9699f5b62
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to A on branch-a
+
+commit 6187f402f3fce5453f554eeb5dd23a9d17f8ec13
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to B on branch-b
+
+commit 5a7b4b1e06fafc0f90c6f53c5a9a3df065e8252e
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Local change before rebase
+
+commit 3468f2adf7c51c5816cfb05fe2a5508b5cb0ca5a
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Update README with remote changes
+
+commit 223a7602138a879fbc6b5704a8c83ee6c2d2ac38
+Merge: d88ecfa 4c09d49
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Merge feature-readme
+
+commit d88ecfae1729f9b6735d72643f920828993ded98
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add add() function on feature-branch
+
+commit 4c09d497aae8cc588d9f170b05ab19423deaa1b8
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add project README
+
+commit d1b9e020a08b3ecb835edf2eb9b5043f2e00333b
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add hello.py with initial greeting script
+commit 7b1cc524ce7952afabc1ecaf899af932b4ce8be3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Revert "Introduce a faulty change"
+    
+    This reverts commit dce80fb5d2ede5ec1362f902f5826bab48047bd1.
+
+commit dce80fb5d2ede5ec1362f902f5826bab48047bd1
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Introduce a faulty change
+
+commit 98dafeaac10db0a7eca2fce8e37e05396716f3a3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add subtract() function
+
+commit 1863f5f8644c6985d5b4991e23ee87f200d60393
+Merge: b7f11d4 6187f40
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Resolve merge conflict in version.txt
+
+commit b7f11d4890cc8c66e5b567a90cf0d4b9699f5b62
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to A on branch-a
+
+commit 6187f402f3fce5453f554eeb5dd23a9d17f8ec13
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to B on branch-b
+
+commit 5a7b4b1e06fafc0f90c6f53c5a9a3df065e8252e
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Local change before rebase
+
+commit 3468f2adf7c51c5816cfb05fe2a5508b5cb0ca5a
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Update README with remote changes
+
+commit 223a7602138a879fbc6b5704a8c83ee6c2d2ac38
+Merge: d88ecfa 4c09d49
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Merge feature-readme
+
+commit d88ecfae1729f9b6735d72643f920828993ded98
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add add() function on feature-branch
+
+commit 4c09d497aae8cc588d9f170b05ab19423deaa1b8
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add project README
+
+commit d1b9e020a08b3ecb835edf2eb9b5043f2e00333b
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add hello.py with initial greeting script
+7b1cc52 Revert "Introduce a faulty change"
+dce80fb Introduce a faulty change
+98dafea Add subtract() function
+1863f5f Resolve merge conflict in version.txt
+b7f11d4 Set version to A on branch-a
+6187f40 Set version to B on branch-b
+5a7b4b1 Local change before rebase
+3468f2a Update README with remote changes
+223a760 Merge feature-readme
+d88ecfa Add add() function on feature-branch
+4c09d49 Add project README
+d1b9e02 Add hello.py with initial greeting script
+commit 7b1cc524ce7952afabc1ecaf899af932b4ce8be3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Revert "Introduce a faulty change"
+    
+    This reverts commit dce80fb5d2ede5ec1362f902f5826bab48047bd1.
+
+commit dce80fb5d2ede5ec1362f902f5826bab48047bd1
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Introduce a faulty change
+
+commit 98dafeaac10db0a7eca2fce8e37e05396716f3a3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add subtract() function
+
+commit 1863f5f8644c6985d5b4991e23ee87f200d60393
+Merge: b7f11d4 6187f40
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Resolve merge conflict in version.txt
+
+commit b7f11d4890cc8c66e5b567a90cf0d4b9699f5b62
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to A on branch-a
+
+commit 6187f402f3fce5453f554eeb5dd23a9d17f8ec13
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to B on branch-b
+
+commit 5a7b4b1e06fafc0f90c6f53c5a9a3df065e8252e
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Local change before rebase
+
+commit 3468f2adf7c51c5816cfb05fe2a5508b5cb0ca5a
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Update README with remote changes
+
+commit 223a7602138a879fbc6b5704a8c83ee6c2d2ac38
+Merge: d88ecfa 4c09d49
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Merge feature-readme
+
+commit d88ecfae1729f9b6735d72643f920828993ded98
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add add() function on feature-branch
+
+commit 4c09d497aae8cc588d9f170b05ab19423deaa1b8
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add project README
+
+commit d1b9e020a08b3ecb835edf2eb9b5043f2e00333b
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add hello.py with initial greeting script
+commit 7b1cc524ce7952afabc1ecaf899af932b4ce8be3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Revert "Introduce a faulty change"
+    
+    This reverts commit dce80fb5d2ede5ec1362f902f5826bab48047bd1.
+
+commit dce80fb5d2ede5ec1362f902f5826bab48047bd1
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Introduce a faulty change
+
+commit 98dafeaac10db0a7eca2fce8e37e05396716f3a3
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Add subtract() function
+
+commit 1863f5f8644c6985d5b4991e23ee87f200d60393
+Merge: b7f11d4 6187f40
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Resolve merge conflict in version.txt
+
+commit b7f11d4890cc8c66e5b567a90cf0d4b9699f5b62
+Author: nikeelkumarsb-alt <233576920+nikeelkumarsb-alt@users.noreply.github.com>
+Date:   Sat Dec 12 03:30:47 2026 +0000
+
+    Set version to A on branch-a
+7b1cc52 Revert "Introduce a faulty change"
+dce80fb Introduce a faulty change
+98dafea Add subtract() function
+1863f5f Resolve merge conflict in version.txt
+b7f11d4 Set version to A on branch-a
+7b1cc52 | nikeelkumarsb-alt | 2026-12-12 | Revert "Introduce a faulty change"
+dce80fb | nikeelkumarsb-alt | 2026-12-12 | Introduce a faulty change
+98dafea | nikeelkumarsb-alt | 2026-12-12 | Add subtract() function
+1863f5f | nikeelkumarsb-alt | 2026-12-12 | Resolve merge conflict in version.txt
+b7f11d4 | nikeelkumarsb-alt | 2026-12-12 | Set version to A on branch-a* 7b1cc52 (HEAD -> main) Revert "Introduce a faulty change"
+* dce80fb Introduce a faulty change
+* 98dafea (bugfix-branch) Add subtract() function
+*   1863f5f (tag: v1.0) Resolve merge conflict in version.txt
+|\  
+| * 6187f40 (branch-b) Set version to B on branch-b
+* | b7f11d4 (tag: v0.9, branch-a) Set version to A on branch-a
+|/  
+* 5a7b4b1 (origin/main, origin/HEAD) Local change before rebase
+* 3468f2a Update README with remote changes
+*   223a760 Merge feature-readme
+|\  
+| * 4c09d49 (origin/feature-readme) Add project README
+|/  
+* d88ecfa Add add() function on feature-branch
+* d1b9e02 Add hello.py with initial greeting script
